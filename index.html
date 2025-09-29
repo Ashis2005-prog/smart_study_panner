@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Smart Study Planner (MVP)</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app">
+    <header>
+      <div>
+        <h1>Smart Study Planner</h1>
+        <div class="small">Adaptive schedules • reminders • progress insights</div>
+      </div>
+      <div class="controls">
+        <button id="importBtn" class="ghost">Import</button>
+        <button id="exportBtn" class="ghost">Export</button>
+        <button id="notifyPermBtn" class="ghost">Enable Reminders</button>
+      </div>
+    </header>
+
+    <div class="left">
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+          <strong>New Task</strong>
+          <div class="small">Tip: set realistic durations</div>
+        </div>
+        <form id="taskForm" class="task-form" onsubmit="return false;">
+          <input id="title" placeholder="Task title (e.g. Math — Integration)" required style="flex:1" />
+          <input id="due" type="datetime-local" style="width:200px"/>
+          <input id="duration" type="number" min="5" value="30" style="width:90px" /> <!-- minutes -->
+          <select id="priority" style="width:120px">
+            <option value="low">Low</option>
+            <option value="med" selected>Medium</option>
+            <option value="high">High</option>
+          </select>
+          <button id="addBtn">Add</button>
+        </form>
+      </div>
+
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+          <strong>Tasks</strong>
+          <div class="small"><span id="totalCount">0</span> tasks • <span id="pendingCount">0</span> pending</div>
+        </div>
+        <div class="tasks" id="tasksList"></div>
+      </div>
+
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+          <strong>Auto-Schedule Suggestions</strong>
+          <div style="display:flex;gap:8px">
+            <button id="autoSchedule">Auto-Arrange</button>
+            <button id="aiSuggest" class="ghost">AI Suggest</button>
+          </div>
+        </div>
+        <div id="suggestions" class="small">No suggestions yet. Click <em>Auto-Arrange</em> or <em>AI Suggest</em>.</div>
+      </div>
+    </div>
+
+    <aside class="right">
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+          <strong>Today / Week</strong>
+          <div>
+            <button id="viewDay" class="ghost">Day</button>
+            <button id="viewWeek" class="ghost">Week</button>
+          </div>
+        </div>
+        <div class="calendar small" id="calendarSummary">
+          <div><strong id="todayDate"></strong><div class="small">Study time left: <span id="timeLeft">0m</span></div></div>
+          <div class="badge" id="streak">0 🔥</div>
+        </div>
+        <div class="timeline" id="timeline"></div>
+      </div>
+
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+          <strong>Progress</strong>
+          <div class="small" id="progressText">0 / 0 done</div>
+        </div>
+        <div class="progress" aria-hidden><i id="progressBar"></i></div>
+        <div style="margin-top:8px">
+          <div class="small">Completed today: <span id="completedToday">0</span></div>
+          <div class="small">Total study minutes planned: <span id="totalMinutes">0</span></div>
+        </div>
+      </div>
+
+      <div class="card small">
+        <strong>Quick actions</strong>
+        <div style="display:flex;gap:8px;margin-top:8px">
+          <button id="clearDone" class="ghost">Clear done</button>
+          <button id="clearAll" class="ghost">Reset</button>
+        </div>
+      </div>
+    </aside>
+
+    <footer>Built with ❤️ — Local-first MVP. Expand with server & AI later.</footer>
+  </div>
+<script src="script.js"></script>
+</body>
+</html>
